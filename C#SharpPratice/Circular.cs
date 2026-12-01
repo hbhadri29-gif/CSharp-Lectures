@@ -1,111 +1,97 @@
-﻿using System;
-
-class Nod
+﻿/* using System;
+public class Node
 {
-    public int data;
-    public Nod next;
-
-    public Nod(int value)
-        {
-        Nod next;
-
-        data = value;
+    public int Data;
+    public Node Next;
+    public Node(int data)
+    {
+        Data = data;
+        Next = null;
     }
 }
-
-class ListLink
+public class SinglyLinkedList
 {
-    Nod head;
-
-   public void End(int value)
+    public Node Head;
+    public void AddLast(int data)
     {
-        Nod nee = new Nod(value);
-
-        if (head == null)
-
+        Node newNode = new Node(data);
+        if (Head == null)
         {
-            head = nee;
-            return;
-
-        }
-
-        Nod temp = head;
-
-        while(temp.next!=null)
-        {
-
-            temp = temp.next;
-
-
-        }
-
-        temp.next = nee;
-        temp = temp.next;
-
-    }
-
-
-    public void Circ()
-    {
-        if(head==null)
-        {
-            Console.WriteLine("linked list is empty");
-
-
-
-        }
-
-        Nod current = head;
-        Nod temp = head;
-        while(current.next!=null)
-        {
-            current = current.next;
-            temp.next = current;
-            temp = temp.next;
-            
-           
-           
-            Console.Write(temp.data);
-        }
-
-
-    } 
-
-    public void Display()
-    {
-        if(head==null)
-
-        {
-            Console.WriteLine("No data");
+            Head = newNode;
             return;
         }
 
-        Nod temp = head;
-
-        while(temp!=null)
+        Node current = Head;
+        while (current.Next != null)
         {
-            Console.Write(temp.data + "->");
-            temp = temp.next;
+            current = current.Next;
         }
+        current.Next = newNode;
     }
-}
 
-class Circular
-{
-    public static void Run()
+    public void RotateRight(int k)
     {
-        ListLink hb = new ListLink();
+        if (Head == null || Head.Next == null || k <= 0)
+        {
+            return;
+        }
+        Node oldTail = Head;
+        int length = 1;
+        while (oldTail.Next != null)
+        {
+            oldTail = oldTail.Next;
+            length++;
+        }
+        k = k % length;
+        if (k == 0)
+        {
+            return;
+        }
+        oldTail.Next = Head;
 
-        hb.End(1);
-        hb.End(2);
-        hb.End(3);
-        hb.End(4);
-        hb.End(5);
+        Node newtrail=head;
+
+        for (int i = 0; i < length - k - 1; i++)
+        {
+            newTail = newTail.Next;
+        }
 
 
+        Head = newTail.Next;
+        newTail.Next = null;
+    }
 
-        hb.Circ();
-       // hb.Display();
-
+    public void PrintList()
+    {
+        Node current = Head;
+        while (current != null)
+        {
+            Console.Write(current.Data + " ");
+            current = current.Next;
+        }
+        Console.WriteLine();
     }
 }
+
+class Progra
+{
+    static void Main()
+    {
+        SinglyLinkedList list = new SinglyLinkedList();
+        int[] values = { 1, 3, 4, 7, 9 };
+
+        foreach (int val in values)
+        {
+            list.AddLast(val);
+        }
+
+        Console.Write("Original List: ");
+        list.PrintList();
+
+        int k = 1;
+        list.RotateRight(k);
+
+        Console.Write($"Rotate the said singly linked list to the right by {k} places: ");
+        list.PrintList();
+    }
+} */

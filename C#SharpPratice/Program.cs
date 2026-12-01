@@ -7,7 +7,9 @@
         // Alternate.Run();
         // Number.Run();
         // Circular.Run();
-        Compar.Run();
+        //Compar.Run();
+        //Palindrome.Run();
+        Connect.Run();
     }
 
 }
